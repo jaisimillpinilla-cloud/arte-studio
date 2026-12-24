@@ -1,113 +1,90 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Arte Studio — diseño, creatividad y soluciones visuales para marcas y proyectos.">
-<title>Arte Studio | Creatividad con intención</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arte Studio | Creative Digital Solutions</title>
 <style>
-:root{--ink:#171717;--muted:#77736d;--paper:#f7f5f0;--cream:#eae5dc;--accent:#b66d4e;--line:#ded9d0}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",sans-serif}a{color:inherit;text-decoration:none}.wrap{width:min(1160px,90%);margin:auto}
-header{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{font-weight:700;letter-spacing:.16em;font-size:15px}.brand span{color:var(--accent)}nav{display:flex;gap:30px;font-size:13px;color:#57534e}nav a:hover{color:var(--accent)}.nav-cta,.btn{background:var(--ink);color:white;padding:13px 19px;border-radius:3px;font-size:12px;letter-spacing:.04em;display:inline-block;transition:.2s}.nav-cta:hover,.btn:hover{background:var(--accent);transform:translateY(-2px)}
-.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:7%;align-items:center;padding:92px 0 100px}.eyebrow{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);font-weight:700}.hero h1{font:600 clamp(48px,6.5vw,82px)/1.03 "Playfair Display",serif;letter-spacing:-.04em;margin:22px 0}.hero h1 em{color:var(--accent);font-weight:500}.hero p{max-width:430px;color:var(--muted);line-height:1.8;font-size:15px;margin:0 0 30px}.hero-art{height:490px;position:relative;background:#d8c9b8;overflow:hidden}.hero-art:before{content:"";position:absolute;width:68%;height:82%;background:linear-gradient(145deg,#c27d5e,#e9b99a 45%,#8e786d);top:9%;left:16%;transform:rotate(-8deg);box-shadow:25px 25px 0 #b6a493}.hero-art:after{content:"A";position:absolute;font:700 230px "Playfair Display";color:#f4e8d8;top:17%;left:34%;transform:rotate(-8deg);opacity:.9}.art-label{position:absolute;bottom:22px;left:24px;color:white;font-size:10px;letter-spacing:.2em;text-transform:uppercase}
-.strip{background:var(--ink);color:#f7f5f0;padding:20px 0;text-align:center;font:italic 18px "Playfair Display";letter-spacing:.03em}
-section{padding:92px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:42px}.section-head h2{font:600 clamp(34px,4vw,50px)/1.1 "Playfair Display";margin:12px 0 0}.section-head p{max-width:350px;color:var(--muted);font-size:13px;line-height:1.7;margin:0}
-.services{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.service{border:1px solid var(--line);padding:30px 26px;min-height:220px;background:#fbfaf7}.num{color:var(--accent);font-size:11px;letter-spacing:.15em}.service h3{font:600 24px "Playfair Display";margin:30px 0 12px}.service p{color:var(--muted);font-size:13px;line-height:1.7;margin:0}
-.work{background:var(--cream)}.projects{display:grid;grid-template-columns:1fr 1fr;gap:22px}.project-art{height:310px;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}.p1{background:#c5a18a}.p2{background:#d9d5c9}.p3{background:#6d7168}.p4{background:#b6a3a0}.poster{width:57%;height:78%;background:#f0e9dd;display:flex;align-items:center;justify-content:center;text-align:center;box-shadow:12px 14px 28px #0002;transform:rotate(-4deg);font:600 37px/1.05 "Playfair Display";color:#3c3935;padding:20px}.p2 .poster{background:#242725;color:#eee8dc;transform:rotate(4deg);font-size:30px}.p3 .poster{background:#e5d7c3;color:#455044;transform:rotate(2deg)}.p4 .poster{background:#eee2d5;color:#7b5146;transform:rotate(-2deg)}.project-info{display:flex;justify-content:space-between;padding:14px 2px 24px;font-size:13px}.project-info span:last-child{color:var(--muted)}
-.about{display:grid;grid-template-columns:.85fr 1.15fr;gap:10%;align-items:center}.about-mark{background:#e4d7c8;min-height:340px;display:grid;place-items:center}.about-mark span{font:600 130px "Playfair Display";color:#a96a4f}.about h2{font:600 48px/1.1 "Playfair Display";margin:14px 0 20px}.about p{color:var(--muted);line-height:1.85;font-size:14px}
-.contact{background:#1b1b1a;color:#f7f5f0}.contact .section-head p{color:#bdb8b0}.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:9%}.contact h2{font:600 clamp(38px,5vw,60px)/1.08 "Playfair Display";margin:12px 0 20px}.contact-copy p{color:#bdb8b0;line-height:1.8;font-size:14px;max-width:400px}.contact-form{display:grid;gap:14px}.contact-form input,.contact-form textarea,.contact-form select{width:100%;padding:14px;background:transparent;border:1px solid #57534e;color:white;font:13px "DM Sans";border-radius:2px}.contact-form select option{color:#171717}.contact-form textarea{min-height:110px;resize:vertical}.contact-form button{border:0;cursor:pointer;text-align:center;font:600 12px "DM Sans";letter-spacing:.08em;padding:16px;background:var(--accent);color:white}.contact-form button:hover{background:#96553c}.pay-note{font-size:11px;color:#aaa49b;line-height:1.6;margin-top:18px}
-footer{padding:26px 0;display:flex;justify-content:space-between;gap:20px;color:var(--muted);font-size:11px}footer strong{color:var(--ink);letter-spacing:.13em}
-
-/* Catálogo premium y contratación */
-.service-intro{max-width:760px;color:var(--muted);line-height:1.8;font-size:14px;margin:-20px 0 34px}
-.service-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.service-card{background:#fbfaf7;border:1px solid var(--line);padding:28px;display:flex;flex-direction:column;min-height:310px}
-.service-card .num{margin-bottom:14px}.service-card h3{font:600 27px "Playfair Display",serif;margin:0 0 12px}
-.service-card p{color:var(--muted);font-size:13px;line-height:1.75;margin:0 0 16px}
-.service-card ul{padding-left:18px;margin:0 0 22px;color:#57534e;font-size:12px;line-height:1.9}
-.price{font:600 25px "Playfair Display",serif;margin-top:auto;padding-top:8px}.price small{display:block;font:11px "DM Sans",sans-serif;color:var(--muted);margin-top:4px}
-.card-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.card-actions button{border:1px solid var(--ink);padding:12px 14px;font:600 11px "DM Sans";letter-spacing:.04em;cursor:pointer}.card-actions .buy{background:var(--ink);color:white}.card-actions .quote{background:transparent;color:var(--ink)}
-.how-pay{background:var(--cream);padding:22px 24px;margin-top:26px;font-size:12px;line-height:1.8;color:#57534e}
-.contact-form label{font-size:11px;color:#c9c3bb;letter-spacing:.04em}.contact-form .field{display:grid;gap:7px}
-.contact-form input:focus,.contact-form textarea:focus,.contact-form select:focus{outline:1px solid var(--accent);border-color:var(--accent)}
-@media(max-width:760px){.service-grid{grid-template-columns:1fr}.service-card{min-height:0}.card-actions button{flex:1}}
-
-@media(max-width:760px){nav{display:none}.hero{grid-template-columns:1fr;padding:65px 0;gap:38px}.hero-art{height:340px}.section-head{display:block}.section-head p{margin-top:18px}.services{grid-template-columns:1fr}.projects{grid-template-columns:1fr}.project-art{height:270px}.about,.contact-grid{grid-template-columns:1fr;gap:35px}.about-mark{min-height:250px}.about h2{font-size:40px}section{padding:65px 0}footer{flex-direction:column}}
+*{box-sizing:border-box}
+body{margin:0;background:#0b0b12;color:#fff;font-family:Arial,sans-serif}
+header{padding:25px 8%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #292938}
+.logo{font-size:25px;font-weight:bold;color:#d9b7ff}
+nav a{color:white;text-decoration:none;margin-left:20px}
+.hero{text-align:center;padding:100px 20px}
+.hero h1{font-size:48px}
+.hero span{color:#c99aff}
+.hero p{color:#bbb;font-size:18px}
+section{padding:65px 8%}
+h2{text-align:center;font-size:34px;margin-bottom:35px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
+.card{background:#171724;border:1px solid #373044;border-radius:15px;padding:28px}
+.card h3{color:#d9b7ff}
+.price{font-size:28px;font-weight:bold;margin:20px 0}
+button{background:#bd91ef;color:#100b18;border:0;padding:13px 22px;border-radius:8px;font-weight:bold;cursor:pointer}
+a{color:inherit}
+.contact{text-align:center}
+footer{text-align:center;padding:30px;color:#999;border-top:1px solid #292938}
 </style>
 </head>
 <body>
-<header class="wrap"><a class="brand" href="#inicio">ARTE <span>STUDIO</span></a><nav><a href="#servicios">Servicios</a><a href="#proyectos">Proyectos</a><a href="#nosotros">Nosotros</a><a href="#contacto">Contacto</a></nav><a class="nav-cta" href="#contacto">Hablemos ↗</a></header>
-<main>
-<section class="hero wrap" id="inicio"><div><div class="eyebrow">Estudio creativo · Diseño visual</div><h1>Ideas que se convierten en <em>arte.</em></h1><p>Diseñamos experiencias visuales con personalidad. Creatividad, estrategia y detalle para darle vida a tus ideas y hacer que tu marca destaque.</p><a class="btn" href="#servicios">Explorar servicios&nbsp; ↗</a></div><div class="hero-art"><div class="art-label">Creatividad sin límites — 001</div></div></section>
-<div class="strip">“El buen diseño cuenta una historia antes de decir una palabra.”</div>
-<section class="wrap" id="servicios">
-<div class="section-head"><div><div class="eyebrow">Soluciones digitales</div><h2>Servicios y proyectos</h2></div><p>Desarrollo, programación y creatividad para marcas y empresas que buscan soluciones digitales a medida.</p></div>
-<p class="service-intro">Trabajamos con proyectos profesionales y alcances definidos. Los valores publicados son precios iniciales en dólares estadounidenses (USD); el precio final se confirma según funcionalidades, contenido, integraciones y tiempos.</p>
-<div class="service-grid">
-<article class="service-card"><div class="num">01 / WEB</div><h3>Desarrollo web</h3><p>Experiencias web rápidas, adaptables y diseñadas para convertir visitantes en clientes.</p><ul><li>Landing page profesional</li><li>Sitio corporativo multipágina</li><li>Tienda virtual y catálogo online</li></ul><div class="price">Desde $650 USD<small>Landing page · proyectos web desde este valor</small></div><div class="card-actions"><button class="buy" type="button" onclick="selectService('Desarrollo web — desde $650 USD','650','contratar')">CONTRATAR PAQUETE ↗</button><button class="quote" type="button" onclick="selectService('Desarrollo web','650','cotizar')">COTIZAR PROYECTO</button></div></article>
-<article class="service-card"><div class="num">02 / SOFTWARE</div><h3>Programación y software</h3><p>Herramientas digitales creadas para resolver procesos y necesidades específicas de cada negocio.</p><ul><li>Aplicaciones web personalizadas</li><li>Paneles administrativos y dashboards</li><li>Sistemas empresariales a medida</li></ul><div class="price">Desde $2,200 USD<small>Aplicaciones y software personalizado</small></div><div class="card-actions"><button class="buy" type="button" onclick="selectService('Programación y software — desde $2,200 USD','2200','contratar')">CONTRATAR PAQUETE ↗</button><button class="quote" type="button" onclick="selectService('Programación y software','2200','cotizar')">COTIZAR PROYECTO</button></div></article>
-<article class="service-card"><div class="num">03 / AUTOMATIZACIÓN</div><h3>Automatización e integraciones</h3><p>Conectamos plataformas y automatizamos tareas repetitivas para mejorar la operación.</p><ul><li>Automatización de flujos de trabajo</li><li>Integraciones API y servicios externos</li><li>Notificaciones y procesos automáticos</li></ul><div class="price">Desde $750 USD<small>Según sistemas y procesos involucrados</small></div><div class="card-actions"><button class="buy" type="button" onclick="selectService('Automatización e integraciones — desde $750 USD','750','contratar')">CONTRATAR PAQUETE ↗</button><button class="quote" type="button" onclick="selectService('Automatización e integraciones','750','cotizar')">COTIZAR PROYECTO</button></div></article>
-<article class="service-card"><div class="num">04 / MARCA</div><h3>Branding e identidad visual</h3><p>Construimos una presencia visual coherente y profesional para empresas y productos.</p><ul><li>Estrategia e identidad de marca</li><li>Sistema visual y guía de marca</li><li>Campañas y piezas creativas integrales</li></ul><div class="price">Desde $650 USD<small>Proyectos integrales de identidad</small></div><div class="card-actions"><button class="buy" type="button" onclick="selectService('Branding e identidad visual — desde $650 USD','650','contratar')">CONTRATAR PAQUETE ↗</button><button class="quote" type="button" onclick="selectService('Branding e identidad visual','650','cotizar')">COTIZAR PROYECTO</button></div></article>
-<article class="service-card"><div class="num">05 / UX · UI</div><h3>Diseño UX/UI</h3><p>Diseño de interfaces claras y experiencias digitales pensadas para usuarios reales.</p><ul><li>Investigación y arquitectura de información</li><li>Wireframes y prototipos interactivos</li><li>Diseño de interfaces web y móviles</li></ul><div class="price">Desde $600 USD<small>Por producto o flujo definido</small></div><div class="card-actions"><button class="buy" type="button" onclick="selectService('Diseño UX/UI — desde $600 USD','600','contratar')">CONTRATAR PAQUETE ↗</button><button class="quote" type="button" onclick="selectService('Diseño UX/UI','600','cotizar')">COTIZAR PROYECTO</button></div></article>
-<article class="service-card"><div class="num">06 / SOLUCIONES A MEDIDA</div><h3>Proyectos especiales</h3><p>Soluciones que combinan desarrollo, diseño, integraciones y necesidades particulares.</p><ul><li>Plataformas y portales especializados</li><li>Integraciones entre herramientas</li><li>Consultoría y evolución de productos digitales</li></ul><div class="price">Desde $1,500 USD<small>Alcance definido mediante propuesta</small></div><div class="card-actions"><button class="buy" type="button" onclick="selectService('Proyecto especial — desde $1,500 USD','1500','contratar')">INICIAR CONTRATACIÓN ↗</button><button class="quote" type="button" onclick="selectService('Proyecto especial','1500','cotizar')">COTIZAR PROYECTO</button></div></article>
+<header>
+<div class="logo">ARTE STUDIO</div>
+<nav>
+<a href="#services">Services</a>
+<a href="#prices">Pricing</a>
+<a href="#contact">Contact</a>
+</nav>
+</header>
+
+<div class="hero">
+<h1>We Create <span>Digital Experiences</span></h1>
+<p>Creative design, professional programming and digital solutions for your business.</p>
+<a href="#services"><button>Explore Services</button></a>
 </div>
-<div class="how-pay"><strong>¿Cómo funciona?</strong><br>En “Contratar paquete” nos envías la solicitud para iniciar el servicio con el precio base indicado. Revisamos el alcance y te enviamos la confirmación y el enlace o factura de pago. En “Cotizar proyecto” nos cuentas tu idea y preparamos una propuesta personalizada. No se realiza ningún cobro al enviar este formulario.</div>
+
+<section id="services">
+<h2>Our Services</h2>
+<div class="grid">
+<div class="card"><h3>Web Development</h3><p>Modern websites and custom web applications.</p></div>
+<div class="card"><h3>Graphic Design</h3><p>Professional visual identity and creative design.</p></div>
+<div class="card"><h3>Programming</h3><p>Custom software and digital automation solutions.</p></div>
+</div>
 </section>
-<section class="work" id="proyectos"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Una selección visual</div><h2>Ideas en movimiento</h2></div><p>Una muestra conceptual del lenguaje visual de Arte Studio. Cada proyecto puede adaptarse a tu estilo y objetivo.</p></div><div class="projects">
-<div><div class="project-art p1"><div class="poster">FORMA<br>Y COLOR</div></div><div class="project-info"><strong>Identidad editorial</strong><span>Branding</span></div></div>
-<div><div class="project-art p2"><div class="poster">LESS<br>IS MORE</div></div><div class="project-info"><strong>Campaña minimalista</strong><span>Diseño digital</span></div></div>
-<div><div class="project-art p3"><div class="poster">NATURA<br>VIVA</div></div><div class="project-info"><strong>Concepto orgánico</strong><span>Dirección de arte</span></div></div>
-<div><div class="project-art p4"><div class="poster">OTRA<br>PERSPECTIVA</div></div><div class="project-info"><strong>Composición visual</strong><span>Arte personalizado</span></div></div>
-</div></div></section>
-<section class="wrap about" id="nosotros"><div class="about-mark"><span>As.</span></div><div><div class="eyebrow">La esencia del estudio</div><h2>Diseño con intención. Arte con identidad.</h2><p>En Arte Studio creemos que cada idea merece una forma única de expresarse. Unimos sensibilidad artística y pensamiento creativo para desarrollar piezas visuales claras, memorables y hechas a la medida de cada proyecto.</p><p>Cuéntanos qué imaginas. Nosotros te ayudamos a convertirlo en algo visual.</p><a class="btn" href="#contacto">Cuéntanos tu idea ↗</a></div></section>
-<section class="contact" id="contacto"><div class="wrap contact-grid"><div class="contact-copy"><div class="eyebrow">Empecemos algo nuevo</div><h2>Tu próxima idea empieza aquí.</h2><p>Elige un paquete para iniciar la contratación o solicita una cotización personalizada. Revisaremos tu proyecto y te enviaremos los siguientes pasos.</p><p>Atendemos proyectos digitales y clientes de diferentes lugares.</p></div><form class="contact-form" id="contactForm">
-<div class="field"><label for="name">NOMBRE</label><input id="name" required maxlength="120" placeholder="Tu nombre"></div>
-<div class="field"><label for="email">CORREO ELECTRÓNICO</label><input id="email" type="email" required maxlength="254" placeholder="Tu correo electrónico"></div>
-<div class="field"><label for="service">SERVICIO</label><select id="service" required><option value="Desarrollo web">Desarrollo web</option><option value="Programación y software">Programación y software</option><option value="Automatización e integraciones">Automatización e integraciones</option><option value="Branding e identidad visual">Branding e identidad visual</option><option value="Diseño UX/UI">Diseño UX/UI</option><option value="Proyecto especial">Proyecto especial</option></select></div>
-<div class="field"><label for="requestType">TIPO DE SOLICITUD</label><select id="requestType"><option value="Contratar paquete">Quiero contratar un paquete</option><option value="Solicitar cotización">Quiero solicitar una cotización</option></select></div>
-<div class="field"><label for="budget">PRECIO BASE / PRESUPUESTO (USD)</label><input id="budget" placeholder="Ej. 650 USD" inputmode="decimal"></div>
-<div class="field"><label for="message">DETALLES DEL PROYECTO</label><textarea id="message" required maxlength="5000" placeholder="Cuéntanos qué necesitas, funcionalidades, referencias y plazo estimado..."></textarea></div>
-<button type="submit">ENVIAR SOLICITUD ↗</button><div id="formStatus" class="pay-note" role="status" aria-live="polite"></div><div class="pay-note">Al enviar, no se realiza ningún cobro. Te responderemos para confirmar el alcance y compartir los siguientes pasos de contratación o cotización.</div>
-</form></div></section>
-</main>
-<footer class="wrap"><strong>ARTE STUDIO</strong><span>Creatividad con intención · © <span id="year"></span></span><a href="#inicio">Volver arriba ↑</a></footer>
-<script>
-document.getElementById('year').textContent=new Date().getFullYear();
-function selectService(service, amount, type){
-  document.getElementById('service').value = service.split(' — ')[0];
-  document.getElementById('requestType').value = type === 'contratar' ? 'Contratar paquete' : 'Solicitar cotización';
-  document.getElementById('budget').value = amount + ' USD';
-  document.getElementById('contacto').scrollIntoView({behavior:'smooth'});
-  document.getElementById('message').focus({preventScroll:true});
-}
-document.getElementById('contactForm').addEventListener('submit', async (e) => {
-  e.preventDefault();
-  const form = e.currentTarget;
-  const status = document.getElementById('formStatus');
-  const button = form.querySelector('button[type="submit"]');
-  const payload = {
-    name: document.getElementById('name').value.trim(),
-    email: document.getElementById('email').value.trim(),
-    service: document.getElementById('service').value,
-    requestType: document.getElementById('requestType').value,
-    budget: document.getElementById('budget').value.trim(),
-    message: document.getElementById('message').value.trim()
-  };
-  button.disabled = true; button.textContent = 'ENVIANDO…';
-  status.textContent = 'Enviando tu consulta…';
-  try {
-    const response = await fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
-    const result = await response.json();
-    if (!response.ok) throw new Error(result.error || 'No se pudo enviar. Intenta nuevamente.');
-    status.textContent = '¡Gracias! Tu consulta fue enviada correctamente.';
-    form.reset();
-  } catch (error) {
-    status.textContent = error.message || 'Ocurrió un error. Intenta nuevamente.';
-  } finally {
-    button.disabled = false; button.textContent = 'ENVIAR CONSULTA ↗';
-  }
-});
-</script>
-</body></html>
+
+<section id="prices">
+<h2>Our Pricing (USD)</h2>
+<div class="grid">
+<div class="card">
+<h3>Web Development</h3>
+<div class="price">From $750 USD</div>
+<p>Professional website development and responsive design.</p>
+</div>
+<div class="card">
+<h3>Graphic Design</h3>
+<div class="price">From $550 USD</div>
+<p>Brand identity, visual assets and creative projects.</p>
+</div>
+<div class="card">
+<h3>Custom Programming</h3>
+<div class="price">From $1,200 USD</div>
+<p>Custom programming, integrations and automation.</p>
+</div>
+<div class="card">
+<h3>Complete Digital Projects</h3>
+<div class="price">From $2,000 USD</div>
+<p>Complete digital solutions tailored to your business.</p>
+</div>
+</div>
+<p style="text-align:center;color:#bbb;margin-top:30px">Final prices depend on project requirements and scope.</p>
+</section>
+
+<section id="contact" class="contact">
+<h2>Work With Us</h2>
+<p>We offer both project-based and ongoing service contracts.</p>
+<p>Contact us to discuss your next project.</p>
+<a href="mailto:arteystudio1@gmail.com"><button>Contact Arte Studio</button></a>
+</section>
+
+<footer>© 2026 Arte Studio. All rights reserved.</footer>
+</body>
+</html>
