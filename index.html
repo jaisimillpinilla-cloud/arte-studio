@@ -1,13 +1,15 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Arte Studio | Creative Digital Solutions</title>
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#0b0b12;color:#fff;font-family:Arial,sans-serif}
-header{padding:25px 8%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #292938}
+header{padding:25px 8%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #292938;flex-wrap:wrap;gap:15px}
 .logo{font-size:25px;font-weight:bold;color:#d9b7ff}
 nav a{color:white;text-decoration:none;margin-left:20px}
 .hero{text-align:center;padding:100px 20px}
@@ -20,13 +22,29 @@ h2{text-align:center;font-size:34px;margin-bottom:35px}
 .card{background:#171724;border:1px solid #373044;border-radius:15px;padding:28px}
 .card h3{color:#d9b7ff}
 .price{font-size:28px;font-weight:bold;margin:20px 0}
-button{background:#bd91ef;color:#100b18;border:0;padding:13px 22px;border-radius:8px;font-weight:bold;cursor:pointer}
+button{background:#bd91ef;color:#100b18;border:0;padding:14px 22px;border-radius:8px;font-weight:bold;cursor:pointer}
+button:hover{background:#d9b7ff}
 a{color:inherit}
 .contact{text-align:center}
+.form-container{max-width:650px;margin:35px auto;background:#171724;border:1px solid #373044;border-radius:16px;padding:30px;text-align:left}
+.form-group{margin-bottom:20px}
+.form-group label{display:block;margin-bottom:9px;color:#d9b7ff;font-weight:bold}
+.form-group input,.form-group select,.form-group textarea{width:100%;padding:14px;background:#0b0b12;border:1px solid #373044;border-radius:8px;color:white;font-size:15px}
+.form-group textarea{min-height:130px;resize:vertical}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{outline:1px solid #bd91ef}
+.form-container button{width:100%;font-size:16px}
+#formMessage{text-align:center;margin-top:18px;color:#d9b7ff}
 footer{text-align:center;padding:30px;color:#999;border-top:1px solid #292938}
+@media(max-width:600px){
+.hero h1{font-size:35px}
+nav a{margin-left:10px;font-size:14px}
+.form-container{padding:20px}
+}
 </style>
 </head>
+
 <body>
+
 <header>
 <div class="logo">ARTE STUDIO</div>
 <nav>
@@ -45,9 +63,18 @@ footer{text-align:center;padding:30px;color:#999;border-top:1px solid #292938}
 <section id="services">
 <h2>Our Services</h2>
 <div class="grid">
-<div class="card"><h3>Web Development</h3><p>Modern websites and custom web applications.</p></div>
-<div class="card"><h3>Graphic Design</h3><p>Professional visual identity and creative design.</p></div>
-<div class="card"><h3>Programming</h3><p>Custom software and digital automation solutions.</p></div>
+<div class="card">
+<h3>Web Development</h3>
+<p>Modern websites and custom web applications.</p>
+</div>
+<div class="card">
+<h3>Graphic Design</h3>
+<p>Professional visual identity and creative design.</p>
+</div>
+<div class="card">
+<h3>Programming</h3>
+<p>Custom software and digital automation solutions.</p>
+</div>
 </div>
 </section>
 
@@ -75,16 +102,123 @@ footer{text-align:center;padding:30px;color:#999;border-top:1px solid #292938}
 <p>Complete digital solutions tailored to your business.</p>
 </div>
 </div>
-<p style="text-align:center;color:#bbb;margin-top:30px">Final prices depend on project requirements and scope.</p>
+<p style="text-align:center;color:#bbb;margin-top:30px">
+Final prices depend on project requirements and scope.
+</p>
 </section>
 
 <section id="contact" class="contact">
-<h2>Work With Us</h2>
+<h2>Start Your Project</h2>
 <p>We offer both project-based and ongoing service contracts.</p>
-<p>Contact us to discuss your next project.</p>
-<a href="mailto:arteystudio1@gmail.com"><button>Contact Arte Studio</button></a>
+<p>Complete the form below to request a professional proposal.</p>
+
+<div class="form-container">
+<form id="contactForm">
+
+<div class="form-group">
+<label for="name">Full Name *</label>
+<input type="text" id="name" name="name" placeholder="Your full name" required>
+</div>
+
+<div class="form-group">
+<label for="email">Email Address *</label>
+<input type="email" id="email" name="email" placeholder="your@email.com" required>
+</div>
+
+<div class="form-group">
+<label for="country">Country *</label>
+<input type="text" id="country" name="country" placeholder="Your country" required>
+</div>
+
+<div class="form-group">
+<label for="service">Service Required *</label>
+<select id="service" name="service" required>
+<option value="">Select a service</option>
+<option>Web Development</option>
+<option>Graphic Design</option>
+<option>Custom Programming</option>
+<option>Complete Digital Projects</option>
+<option>Other</option>
+</select>
+</div>
+
+<div class="form-group">
+<label for="budget">Estimated Budget (USD) *</label>
+<select id="budget" name="budget" required>
+<option value="">Select your budget</option>
+<option>$500 - $1,000 USD</option>
+<option>$1,000 - $2,500 USD</option>
+<option>$2,500 - $5,000 USD</option>
+<option>$5,000 - $10,000 USD</option>
+<option>$10,000+ USD</option>
+</select>
+</div>
+
+<div class="form-group">
+<label for="contract">Contract Type *</label>
+<select id="contract" name="contract" required>
+<option value="">Select contract type</option>
+<option>Project-Based</option>
+<option>Ongoing Service</option>
+<option>Both / Open to Discussion</option>
+</select>
+</div>
+
+<div class="form-group">
+<label for="description">Project Description *</label>
+<textarea id="description" name="description" placeholder="Tell us about your project and what you need..." required></textarea>
+</div>
+
+<button type="submit" id="submitButton">Submit Project Request</button>
+
+<p id="formMessage" role="status"></p>
+
+</form>
+</div>
 </section>
 
-<footer>© 2026 Arte Studio. All rights reserved.</footer>
+<footer>
+© 2026 Arte Studio. All rights reserved.
+</footer>
+
+<script>
+const form = document.getElementById("contactForm");
+const message = document.getElementById("formMessage");
+const submitButton = document.getElementById("submitButton");
+
+form.addEventListener("submit", async function(event) {
+event.preventDefault();
+
+submitButton.disabled = true;
+submitButton.textContent = "Sending...";
+message.textContent = "";
+
+const data = Object.fromEntries(new FormData(form).entries());
+
+try {
+const response = await fetch("/api/contact", {
+method: "POST",
+headers: {"Content-Type": "application/json"},
+body: JSON.stringify(data)
+});
+
+const result = await response.json();
+
+if (!response.ok) {
+throw new Error(result.error || "Unable to send request.");
+}
+
+message.textContent = "Your request has been submitted successfully!";
+form.reset();
+
+} catch(error) {
+message.textContent = error.message || "Something went wrong. Please try again.";
+} finally {
+submitButton.disabled = false;
+submitButton.textContent = "Submit Project Request";
+}
+});
+</script>
+
 </body>
 </html>
