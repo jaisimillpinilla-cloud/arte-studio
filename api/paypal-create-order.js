@@ -7,14 +7,14 @@ const PLANS = {
   corporativo: { name: "Plan Corporativo", price: "5000.00" }
 };
 
-const PAYPAL_API = "https://api-m.sandbox.paypal.com";
+const PAYPAL_API = "https://api-m.paypal.com";
 
 async function getAccessToken() {
-  const clientId = process.env.PAYPAL_CLIENT_ID_SANDBOX;
-  const secret = process.env.PAYPAL_CLIENT_SECRET_SANDBOX;
+  const clientId = process.env.PAYPAL_CLIENT_ID;
+  const secret = process.env.PAYPAL_CLIENT_SECRET;
 
   if (!clientId || !secret) {
-    throw new Error("Faltan las credenciales Sandbox de PayPal en Vercel.");
+    throw new Error("Faltan las credenciales Live de PayPal.");
   }
 
   const auth = Buffer.from(`${clientId}:${secret}`).toString("base64");
@@ -31,7 +31,7 @@ async function getAccessToken() {
   const data = await response.json();
 
   if (!response.ok) {
-    throw new Error(data.error_description || "No se pudo autenticar con PayPal.");
+    throw new Error(data.error_description || "Error de autenticación PayPal.");
   }
 
   return data.access_token;
@@ -60,15 +60,13 @@ export default async function handler(req, res) {
       },
       body: JSON.stringify({
         intent: "CAPTURE",
-        purchase_units: [
-          {
-            description: selectedPlan.name,
-            amount: {
-              currency_code: "USD",
-              value: selectedPlan.price
-            }
+        purchase_units: [{
+          description: selectedPlan.name,
+          amount: {
+            currency_code: "USD",
+            value: selectedPlan.price
           }
-        ]
+        }]
       })
     });
 
@@ -76,13 +74,16 @@ export default async function handler(req, res) {
 
     if (!response.ok) {
       return res.status(400).json({
-        error: order.message || "No se pudo crear la orden de prueba."
+        error: order.message || "No se pudo crear la orden."
       });
     }
 
     return res.status(200).json({ id: order.id });
 
   } catch (error) {
-    return res.status(500).json({ error: error.message });
+    console.error("PayPal create order:", error);
+    return res.status(500).json({
+      error: "No se pudo crear el pago."
+    });
   }
 }
