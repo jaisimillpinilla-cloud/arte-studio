@@ -1,10 +1,11 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Arte Studio | Creative Digital Solutions</title>
+<title>Arte Studio | Soluciones Digitales Profesionales</title>
+<meta name="description" content="Arte Studio ofrece desarrollo web, programación, diseño gráfico y soluciones digitales profesionales para empresas.">
 
 <style>
 *{box-sizing:border-box}
@@ -15,13 +16,13 @@ nav a{color:white;text-decoration:none;margin-left:20px}
 .hero{text-align:center;padding:100px 20px}
 .hero h1{font-size:48px}
 .hero span{color:#c99aff}
-.hero p{color:#bbb;font-size:18px}
+.hero p{color:#bbb;font-size:18px;line-height:1.6}
 section{padding:65px 8%}
 h2{text-align:center;font-size:34px;margin-bottom:35px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
 .card{background:#171724;border:1px solid #373044;border-radius:15px;padding:28px}
 .card h3{color:#d9b7ff}
-.price{font-size:28px;font-weight:bold;margin:20px 0}
+.price{font-size:28px;font-weight:bold;margin:20px 0;color:#d9b7ff}
 button{background:#bd91ef;color:#100b18;border:0;padding:14px 22px;border-radius:8px;font-weight:bold;cursor:pointer}
 button:hover{background:#d9b7ff}
 a{color:inherit}
@@ -48,129 +49,139 @@ nav a{margin-left:10px;font-size:14px}
 <header>
 <div class="logo">ARTE STUDIO</div>
 <nav>
-<a href="#services">Services</a>
-<a href="#prices">Pricing</a>
-<a href="#contact">Contact</a>
+<a href="#services">Servicios</a>
+<a href="#prices">Precios</a>
+<a href="#contact">Contacto</a>
 </nav>
 </header>
 
 <div class="hero">
-<h1>We Create <span>Digital Experiences</span></h1>
-<p>Creative design, professional programming and digital solutions for your business.</p>
-<a href="#services"><button>Explore Services</button></a>
+<h1>Creamos <span>Experiencias Digitales</span></h1>
+<p>Diseño creativo, programación profesional y soluciones digitales para empresas y emprendedores de todo el mundo.</p>
+<a href="#services"><button>Explorar servicios</button></a>
 </div>
 
 <section id="services">
-<h2>Our Services</h2>
+<h2>Nuestros Servicios</h2>
 <div class="grid">
 <div class="card">
-<h3>Web Development</h3>
-<p>Modern websites and custom web applications.</p>
+<h3>Desarrollo Web</h3>
+<p>Creación de páginas web modernas, tiendas digitales y aplicaciones personalizadas.</p>
 </div>
 <div class="card">
-<h3>Graphic Design</h3>
-<p>Professional visual identity and creative design.</p>
+<h3>Diseño Gráfico</h3>
+<p>Identidad visual, logotipos, material publicitario y diseños profesionales.</p>
 </div>
 <div class="card">
-<h3>Programming</h3>
-<p>Custom software and digital automation solutions.</p>
+<h3>Programación Personalizada</h3>
+<p>Desarrollo de software, integraciones tecnológicas y automatización de procesos.</p>
 </div>
 </div>
 </section>
 
 <section id="prices">
-<h2>Our Pricing (USD)</h2>
+<h2>Planes y Precios (USD)</h2>
 <div class="grid">
+
 <div class="card">
-<h3>Web Development</h3>
-<div class="price">From $750 USD</div>
-<p>Professional website development and responsive design.</p>
+<h3>Plan Inicial</h3>
+<div class="price">$500 USD</div>
+<p>Diseño profesional y soluciones digitales básicas para iniciar tu proyecto.</p>
 </div>
+
 <div class="card">
-<h3>Graphic Design</h3>
-<div class="price">From $550 USD</div>
-<p>Brand identity, visual assets and creative projects.</p>
+<h3>Plan Profesional</h3>
+<div class="price">$1.000 USD</div>
+<p>Desarrollo web profesional, diseño personalizado y optimización para dispositivos móviles.</p>
 </div>
+
 <div class="card">
-<h3>Custom Programming</h3>
-<div class="price">From $1,200 USD</div>
-<p>Custom programming, integrations and automation.</p>
+<h3>Plan Empresarial</h3>
+<div class="price">$2.000 USD</div>
+<p>Soluciones digitales avanzadas, integraciones y funcionalidades personalizadas para empresas.</p>
 </div>
+
 <div class="card">
-<h3>Complete Digital Projects</h3>
-<div class="price">From $2,000 USD</div>
-<p>Complete digital solutions tailored to your business.</p>
+<h3>Plan Premium</h3>
+<div class="price">$3.500 USD</div>
+<p>Desarrollo integral de proyectos digitales, automatización y herramientas empresariales.</p>
 </div>
+
+<div class="card">
+<h3>Plan Corporativo</h3>
+<div class="price">$5.000 USD</div>
+<p>Proyectos tecnológicos a gran escala, sistemas personalizados y soluciones digitales completas.</p>
 </div>
+
+</div>
+
 <p style="text-align:center;color:#bbb;margin-top:30px">
-Final prices depend on project requirements and scope.
+Los precios pueden variar según las características, necesidades y alcance de cada proyecto.
 </p>
 </section>
 
 <section id="contact" class="contact">
-<h2>Start Your Project</h2>
-<p>We offer both project-based and ongoing service contracts.</p>
-<p>Complete the form below to request a professional proposal.</p>
+<h2>Comencemos Tu Proyecto</h2>
+<p>Ofrecemos contratación por proyecto y servicios continuos.</p>
+<p>Completa el formulario para solicitar una propuesta profesional.</p>
 
 <div class="form-container">
 <form id="contactForm">
 
 <div class="form-group">
-<label for="name">Full Name *</label>
-<input type="text" id="name" name="name" placeholder="Your full name" required>
+<label for="name">Nombre completo *</label>
+<input type="text" id="name" name="name" placeholder="Tu nombre completo" required>
 </div>
 
 <div class="form-group">
-<label for="email">Email Address *</label>
-<input type="email" id="email" name="email" placeholder="your@email.com" required>
+<label for="email">Correo electrónico *</label>
+<input type="email" id="email" name="email" placeholder="tu@correo.com" required>
 </div>
 
 <div class="form-group">
-<label for="country">Country *</label>
-<input type="text" id="country" name="country" placeholder="Your country" required>
+<label for="country">País *</label>
+<input type="text" id="country" name="country" placeholder="Tu país" required>
 </div>
 
 <div class="form-group">
-<label for="service">Service Required *</label>
+<label for="service">Servicio solicitado *</label>
 <select id="service" name="service" required>
-<option value="">Select a service</option>
-<option>Web Development</option>
-<option>Graphic Design</option>
-<option>Custom Programming</option>
-<option>Complete Digital Projects</option>
-<option>Other</option>
+<option value="">Selecciona un servicio</option>
+<option>Desarrollo Web</option>
+<option>Diseño Gráfico</option>
+<option>Programación Personalizada</option>
+<option>Proyectos Digitales Completos</option>
+<option>Otro</option>
 </select>
 </div>
 
 <div class="form-group">
-<label for="budget">Estimated Budget (USD) *</label>
+<label for="budget">Presupuesto estimado (USD) *</label>
 <select id="budget" name="budget" required>
-<option value="">Select your budget</option>
-<option>$500 - $1,000 USD</option>
-<option>$1,000 - $2,500 USD</option>
-<option>$2,500 - $5,000 USD</option>
-<option>$5,000 - $10,000 USD</option>
-<option>$10,000+ USD</option>
+<option value="">Selecciona tu presupuesto</option>
+<option>$500 - $1.000 USD</option>
+<option>$1.000 - $2.000 USD</option>
+<option>$2.000 - $3.500 USD</option>
+<option>$3.500 - $5.000 USD</option>
 </select>
 </div>
 
 <div class="form-group">
-<label for="contract">Contract Type *</label>
+<label for="contract">Modalidad de contratación *</label>
 <select id="contract" name="contract" required>
-<option value="">Select contract type</option>
-<option>Project-Based</option>
-<option>Ongoing Service</option>
-<option>Both / Open to Discussion</option>
+<option value="">Selecciona una modalidad</option>
+<option>Por proyecto</option>
+<option>Servicio continuo</option>
+<option>Ambas / Por definir</option>
 </select>
 </div>
 
 <div class="form-group">
-<label for="description">Project Description *</label>
-<textarea id="description" name="description" placeholder="Tell us about your project and what you need..." required></textarea>
+<label for="description">Descripción del proyecto *</label>
+<textarea id="description" name="description" placeholder="Cuéntanos qué necesitas y cómo podemos ayudarte..." required></textarea>
 </div>
 
-<button type="submit" id="submitButton">Submit Project Request</button>
-
+<button type="submit" id="submitButton">Enviar solicitud</button>
 <p id="formMessage" role="status"></p>
 
 </form>
@@ -178,7 +189,7 @@ Final prices depend on project requirements and scope.
 </section>
 
 <footer>
-© 2026 Arte Studio. All rights reserved.
+© 2026 Arte Studio. Todos los derechos reservados.
 </footer>
 
 <script>
@@ -190,7 +201,7 @@ form.addEventListener("submit", async function(event) {
 event.preventDefault();
 
 submitButton.disabled = true;
-submitButton.textContent = "Sending...";
+submitButton.textContent = "Enviando...";
 message.textContent = "";
 
 const data = Object.fromEntries(new FormData(form).entries());
@@ -205,21 +216,20 @@ body: JSON.stringify(data)
 const result = await response.json();
 
 if (!response.ok) {
-throw new Error(result.error || "Unable to send request.");
+throw new Error(result.error || "No se pudo enviar la solicitud.");
 }
 
-message.textContent = "Your request has been submitted successfully!";
+message.textContent = "¡Tu solicitud fue enviada correctamente!";
 form.reset();
 
 } catch(error) {
-message.textContent = error.message || "Something went wrong. Please try again.";
+message.textContent = error.message || "Ocurrió un error. Inténtalo nuevamente.";
 } finally {
 submitButton.disabled = false;
-submitButton.textContent = "Submit Project Request";
+submitButton.textContent = "Enviar solicitud";
 }
 });
 </script>
 
 </body>
-</html> 
-
+</html>
