@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -23,8 +22,7 @@ h2{text-align:center;font-size:34px;margin-bottom:35px}
 .card{background:#171724;border:1px solid #373044;border-radius:15px;padding:28px}
 .card h3{color:#d9b7ff}
 .price{font-size:28px;font-weight:bold;margin:20px 0;color:#d9b7ff}
-button{background:#bd91ef;color:#100b18;border:0;padding:14px 22px;border-radius:8px;font-weight:bold;cursor:pointer}
-button:hover{background:#d9b7ff}
+.paypal-button{margin-top:20px;min-height:45px}
 a{color:inherit}
 .contact{text-align:center}
 .form-container{max-width:650px;margin:35px auto;background:#171724;border:1px solid #373044;border-radius:16px;padding:30px;text-align:left}
@@ -33,207 +31,265 @@ a{color:inherit}
 .form-group input,.form-group select,.form-group textarea{width:100%;padding:14px;background:#0b0b12;border:1px solid #373044;border-radius:8px;color:white;font-size:15px}
 .form-group textarea{min-height:130px;resize:vertical}
 .form-group input:focus,.form-group select:focus,.form-group textarea:focus{outline:1px solid #bd91ef}
-.form-container button{width:100%;font-size:16px}
-#formMessage{text-align:center;margin-top:18px;color:#d9b7ff}
+.form-container button{width:100%;font-size:16px;padding:14px;background:#bd91ef;color:#100b18;border:0;border-radius:8px;font-weight:bold;cursor:pointer}
+.form-container button:disabled{opacity:.6;cursor:wait}
+#formMessage,#paymentMessage{text-align:center;margin-top:18px;color:#d9b7ff}
 footer{text-align:center;padding:30px;color:#999;border-top:1px solid #292938}
-@media(max-width:600px){
-.hero h1{font-size:35px}
-nav a{margin-left:10px;font-size:14px}
-.form-container{padding:20px}
-}
+@media(max-width:600px){.hero h1{font-size:35px}nav a{margin-left:10px;font-size:14px}.form-container{padding:20px}}
+</style>
 
-  </style>
-
-<script src="https://www.paypal.com/sdk/js?client-id=BAA9TQtJWQ3qvPD_y-EDUjnbyzluoeQ9DZUdRok2YPMKlLePL9QfJ95WrzMhYRsBt1zxVsKHo-XYhiroZU&currency=USD&intent=capture"></script>
-
+<script src="https://www.paypal.com/sdk/js?client-id=BAA9TQtJWQ3qvPD_y-EDUjnbyzluoeQ9DZUdRok2YPMKlLePL9QfJ95WrzMhYRsBt1zxVsKHo-XYhiroZU&amp;currency=USD&amp;intent=capture"></script>
 </head>
 
-
 <body>
-
 <header>
-<div class="logo">ARTE STUDIO</div>
-<nav>
-<a href="#services">Servicios</a>
-<a href="#prices">Precios</a>
-<a href="#contact">Contacto</a>
-</nav>
+  <div class="logo">ARTE STUDIO</div>
+  <nav>
+    <a href="#services">Servicios</a>
+    <a href="#prices">Precios</a>
+    <a href="#contact">Contacto</a>
+  </nav>
 </header>
 
 <div class="hero">
-<h1>Creamos <span>Experiencias Digitales</span></h1>
-<p>Diseño creativo, programación profesional y soluciones digitales para empresas y emprendedores de todo el mundo.</p>
-<a href="#services"><button>Explorar servicios</button></a>
+  <h1>Creamos <span>Experiencias Digitales</span></h1>
+  <p>Diseño creativo, programación profesional y soluciones digitales para empresas y emprendedores de todo el mundo.</p>
+  <a href="#services"><button type="button">Explorar servicios</button></a>
 </div>
 
 <section id="services">
-<h2>Nuestros Servicios</h2>
-<div class="grid">
-<div class="card">
-<h3>Desarrollo Web</h3>
-<p>Creación de páginas web modernas, tiendas digitales y aplicaciones personalizadas.</p>
-</div>
-<div class="card">
-<h3>Diseño Gráfico</h3>
-<p>Identidad visual, logotipos, material publicitario y diseños profesionales.</p>
-</div>
-<div class="card">
-<h3>Programación Personalizada</h3>
-<p>Desarrollo de software, integraciones tecnológicas y automatización de procesos.</p>
-</div>
-</div>
+  <h2>Nuestros Servicios</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Desarrollo Web</h3>
+      <p>Creación de páginas web modernas, tiendas digitales y aplicaciones personalizadas.</p>
+    </div>
+    <div class="card">
+      <h3>Diseño Gráfico</h3>
+      <p>Identidad visual, logotipos, material publicitario y diseños profesionales.</p>
+    </div>
+    <div class="card">
+      <h3>Programación Personalizada</h3>
+      <p>Desarrollo de software, integraciones tecnológicas y automatización de procesos.</p>
+    </div>
+  </div>
 </section>
 
 <section id="prices">
-<h2>Planes y Precios (USD)</h2>
-<div class="grid">
-
-<div class="card">
-<h3>Plan Inicial</h3>
-<div class="price">$500 USD</div>
-<p>Diseño profesional y soluciones digitales básicas para iniciar tu proyecto.</p>
-</div>
-
-<div class="card">
-<h3>Plan Profesional</h3>
-<div class="price">$1.000 USD</div>
-<p>Desarrollo web profesional, diseño personalizado y optimización para dispositivos móviles.</p>
-</div>
-
-<div class="card">
-<h3>Plan Empresarial</h3>
-<div class="price">$2.000 USD</div>
-<p>Soluciones digitales avanzadas, integraciones y funcionalidades personalizadas para empresas.</p>
-</div>
-
-<div class="card">
-<h3>Plan Premium</h3>
-<div class="price">$3.500 USD</div>
-<p>Desarrollo integral de proyectos digitales, automatización y herramientas empresariales.</p>
-</div>
-
-<div class="card">
-<h3>Plan Corporativo</h3>
-<div class="price">$5.000 USD</div>
-<p>Proyectos tecnológicos a gran escala, sistemas personalizados y soluciones digitales completas.</p>
-</div>
-
-</div>
-
-<p style="text-align:center;color:#bbb;margin-top:30px">
-Los precios pueden variar según las características, necesidades y alcance de cada proyecto.
-</p>
+  <h2>Planes y Precios (USD)</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Plan Inicial</h3>
+      <div class="price">$500 USD</div>
+      <p>Diseño profesional y soluciones digitales básicas para iniciar tu proyecto.</p>
+      <div id="paypal-inicial" class="paypal-button"></div>
+    </div>
+    <div class="card">
+      <h3>Plan Profesional</h3>
+      <div class="price">$1.000 USD</div>
+      <p>Desarrollo web profesional, diseño personalizado y optimización para dispositivos móviles.</p>
+      <div id="paypal-profesional" class="paypal-button"></div>
+    </div>
+    <div class="card">
+      <h3>Plan Empresarial</h3>
+      <div class="price">$2.000 USD</div>
+      <p>Soluciones digitales avanzadas, integraciones y funcionalidades personalizadas para empresas.</p>
+      <div id="paypal-empresarial" class="paypal-button"></div>
+    </div>
+    <div class="card">
+      <h3>Plan Premium</h3>
+      <div class="price">$3.500 USD</div>
+      <p>Desarrollo integral de proyectos digitales, automatización y herramientas empresariales.</p>
+      <div id="paypal-premium" class="paypal-button"></div>
+    </div>
+    <div class="card">
+      <h3>Plan Corporativo</h3>
+      <div class="price">$5.000 USD</div>
+      <p>Proyectos tecnológicos a gran escala, sistemas personalizados y soluciones digitales completas.</p>
+      <div id="paypal-corporativo" class="paypal-button"></div>
+    </div>
+  </div>
+  <p id="paymentMessage" role="status" aria-live="polite"></p>
+  <p style="text-align:center;color:#bbb;margin-top:30px">
+    Los precios pueden variar según las características, necesidades y alcance de cada proyecto.
+  </p>
 </section>
 
 <section id="contact" class="contact">
-<h2>Comencemos Tu Proyecto</h2>
-<p>Ofrecemos contratación por proyecto y servicios continuos.</p>
-<p>Completa el formulario para solicitar una propuesta profesional.</p>
+  <h2>Comencemos Tu Proyecto</h2>
+  <p>Ofrecemos contratación por proyecto y servicios continuos.</p>
+  <p>Completa el formulario para solicitar una propuesta profesional.</p>
 
-<div class="form-container">
-<form id="contactForm">
-
-<div class="form-group">
-<label for="name">Nombre completo *</label>
-<input type="text" id="name" name="name" placeholder="Tu nombre completo" required>
-</div>
-
-<div class="form-group">
-<label for="email">Correo electrónico *</label>
-<input type="email" id="email" name="email" placeholder="tu@correo.com" required>
-</div>
-
-<div class="form-group">
-<label for="country">País *</label>
-<input type="text" id="country" name="country" placeholder="Tu país" required>
-</div>
-
-<div class="form-group">
-<label for="service">Servicio solicitado *</label>
-<select id="service" name="service" required>
-<option value="">Selecciona un servicio</option>
-<option>Desarrollo Web</option>
-<option>Diseño Gráfico</option>
-<option>Programación Personalizada</option>
-<option>Proyectos Digitales Completos</option>
-<option>Otro</option>
-</select>
-</div>
-
-<div class="form-group">
-<label for="budget">Presupuesto estimado (USD) *</label>
-<select id="budget" name="budget" required>
-<option value="">Selecciona tu presupuesto</option>
-<option>$500 - $1.000 USD</option>
-<option>$1.000 - $2.000 USD</option>
-<option>$2.000 - $3.500 USD</option>
-<option>$3.500 - $5.000 USD</option>
-</select>
-</div>
-
-<div class="form-group">
-<label for="contract">Modalidad de contratación *</label>
-<select id="contract" name="contract" required>
-<option value="">Selecciona una modalidad</option>
-<option>Por proyecto</option>
-<option>Servicio continuo</option>
-<option>Ambas / Por definir</option>
-</select>
-</div>
-
-<div class="form-group">
-<label for="description">Descripción del proyecto *</label>
-<textarea id="description" name="description" placeholder="Cuéntanos qué necesitas y cómo podemos ayudarte..." required></textarea>
-</div>
-
-<button type="submit" id="submitButton">Enviar solicitud</button>
-<p id="formMessage" role="status"></p>
-
-</form>
-</div>
+  <div class="form-container">
+    <form id="contactForm">
+      <div class="form-group">
+        <label for="name">Nombre completo *</label>
+        <input type="text" id="name" name="name" placeholder="Tu nombre completo" required>
+      </div>
+      <div class="form-group">
+        <label for="email">Correo electrónico *</label>
+        <input type="email" id="email" name="email" placeholder="tu@correo.com" required>
+      </div>
+      <div class="form-group">
+        <label for="country">País *</label>
+        <input type="text" id="country" name="country" placeholder="Tu país" required>
+      </div>
+      <div class="form-group">
+        <label for="service">Servicio solicitado *</label>
+        <select id="service" name="service" required>
+          <option value="">Selecciona un servicio</option>
+          <option>Desarrollo Web</option>
+          <option>Diseño Gráfico</option>
+          <option>Programación Personalizada</option>
+          <option>Proyectos Digitales Completos</option>
+          <option>Otro</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="budget">Presupuesto estimado (USD) *</label>
+        <select id="budget" name="budget" required>
+          <option value="">Selecciona tu presupuesto</option>
+          <option>$500 - $1.000 USD</option>
+          <option>$1.000 - $2.000 USD</option>
+          <option>$2.000 - $3.500 USD</option>
+          <option>$3.500 - $5.000 USD</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="contract">Modalidad de contratación *</label>
+        <select id="contract" name="contract" required>
+          <option value="">Selecciona una modalidad</option>
+          <option>Por proyecto</option>
+          <option>Servicio continuo</option>
+          <option>Ambas / Por definir</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="description">Descripción del proyecto *</label>
+        <textarea id="description" name="description" placeholder="Cuéntanos qué necesitas y cómo podemos ayudarte..." required></textarea>
+      </div>
+      <button type="submit" id="submitButton">Enviar solicitud</button>
+      <p id="formMessage" role="status" aria-live="polite"></p>
+    </form>
+  </div>
 </section>
 
-<footer>
-© 2026 Arte Studio. Todos los derechos reservados.
-</footer>
+<footer>© 2026 Arte Studio. Todos los derechos reservados.</footer>
 
 <script>
-const form = document.getElementById("contactForm");
-const message = document.getElementById("formMessage");
-const submitButton = document.getElementById("submitButton");
+(function () {
+  const paymentMessage = document.getElementById("paymentMessage");
 
-form.addEventListener("submit", async function(event) {
-event.preventDefault();
+  const plans = [
+    { key: "inicial", container: "paypal-inicial" },
+    { key: "profesional", container: "paypal-profesional" },
+    { key: "empresarial", container: "paypal-empresarial" },
+    { key: "premium", container: "paypal-premium" },
+    { key: "corporativo", container: "paypal-corporativo" }
+  ];
 
-submitButton.disabled = true;
-submitButton.textContent = "Enviando...";
-message.textContent = "";
+  function showPaymentMessage(text) {
+    paymentMessage.textContent = text;
+  }
 
-const data = Object.fromEntries(new FormData(form).entries());
+  if (!window.paypal) {
+    showPaymentMessage("No se pudo cargar PayPal. Recarga la página o inténtalo más tarde.");
+  } else {
+    plans.forEach(function (plan) {
+      paypal.Buttons({
+        style: {
+          layout: "vertical",
+          color: "gold",
+          shape: "rect",
+          label: "paypal"
+        },
 
-try {
-const response = await fetch("/api/contact", {
-method: "POST",
-headers: {"Content-Type": "application/json"},
-body: JSON.stringify(data)
-});
+        createOrder: async function () {
+          showPaymentMessage("Preparando tu pago...");
 
-const result = await response.json();
+          const response = await fetch("/api/paypal-create-order", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ plan: plan.key })
+          });
 
-if (!response.ok) {
-throw new Error(result.error || "No se pudo enviar la solicitud.");
-}
+          const result = await response.json().catch(function () { return {}; });
 
-message.textContent = "¡Tu solicitud fue enviada correctamente!";
-form.reset();
+          if (!response.ok || !result.id) {
+            throw new Error(result.error || "No se pudo crear la orden de PayPal.");
+          }
 
-} catch(error) {
-message.textContent = error.message || "Ocurrió un error. Inténtalo nuevamente.";
-} finally {
-submitButton.disabled = false;
-submitButton.textContent = "Enviar solicitud";
-}
-});
+          return result.id;
+        },
+
+        onApprove: async function (data) {
+          showPaymentMessage("PayPal aprobó el pago. Estamos confirmando la captura...");
+
+          const response = await fetch("/api/paypal-capture-order", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ orderID: data.orderID })
+          });
+
+          const result = await response.json().catch(function () { return {}; });
+
+          if (!response.ok || result.status !== "COMPLETED") {
+            throw new Error(result.error || "No se pudo confirmar el pago. Contacta a Arte Studio antes de volver a pagar.");
+          }
+
+          showPaymentMessage("¡Pago completado correctamente! Gracias por elegir Arte Studio.");
+        },
+
+        onCancel: function () {
+          showPaymentMessage("El pago fue cancelado. No se realizó ningún cobro.");
+        },
+
+        onError: function (error) {
+          console.error("PayPal error:", error);
+          showPaymentMessage("Ocurrió un problema con PayPal. Inténtalo nuevamente o contáctanos.");
+        }
+      }).render("#" + plan.container).catch(function (error) {
+        console.error("PayPal button render error:", error);
+        showPaymentMessage("No se pudo mostrar uno de los botones de PayPal.");
+      });
+    });
+  }
+
+  const form = document.getElementById("contactForm");
+  const message = document.getElementById("formMessage");
+  const submitButton = document.getElementById("submitButton");
+
+  form.addEventListener("submit", async function (event) {
+    event.preventDefault();
+    submitButton.disabled = true;
+    submitButton.textContent = "Enviando...";
+    message.textContent = "";
+
+    const data = Object.fromEntries(new FormData(form).entries());
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+      });
+
+      const result = await response.json().catch(function () { return {}; });
+
+      if (!response.ok) {
+        throw new Error(result.error || "No se pudo enviar la solicitud.");
+      }
+
+      message.textContent = "¡Tu solicitud fue enviada correctamente!";
+      form.reset();
+    } catch (error) {
+      message.textContent = error.message || "Ocurrió un error. Inténtalo nuevamente.";
+    } finally {
+      submitButton.disabled = false;
+      submitButton.textContent = "Enviar solicitud";
+    }
+  });
+})();
 </script>
 
 </body>
