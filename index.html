@@ -38,7 +38,8 @@ footer{text-align:center;padding:30px;color:#999;border-top:1px solid #292938}
 @media(max-width:600px){.hero h1{font-size:35px}nav a{margin-left:10px;font-size:14px}.form-container{padding:20px}}
 </style>
 
-<script src="https://www.paypal.com/sdk/js?client-id=BAA9TQtJWQ3qvPD_y-EDUjnbyzluoeQ9DZUdRok2YPMKlLePL9QfJ95WrzMhYRsBt1zxVsKHo-XYhiroZU&amp;currency=USD&amp;intent=capture"></script>
+<!-- PayPal SANDBOX: solo pagos de prueba, no dinero real -->
+<script src="https://www.paypal.com/sdk/js?client-id=BAA5at54JOawjAr4AEeqJpLoZfDAYWb0nLZNnwlPQX1hhE1znRg14I8aO-LRWzSQ1qJooBws4hxzt1RDAg&amp;currency=USD&amp;intent=capture"></script>
 </head>
 
 <body>
@@ -193,7 +194,7 @@ footer{text-align:center;padding:30px;color:#999;border-top:1px solid #292938}
   }
 
   if (!window.paypal) {
-    showPaymentMessage("No se pudo cargar PayPal. Recarga la página o inténtalo más tarde.");
+    showPaymentMessage("No se pudo cargar PayPal Sandbox. Recarga la página o inténtalo más tarde.");
   } else {
     plans.forEach(function (plan) {
       paypal.Buttons({
@@ -205,7 +206,7 @@ footer{text-align:center;padding:30px;color:#999;border-top:1px solid #292938}
         },
 
         createOrder: async function () {
-          showPaymentMessage("Preparando tu pago...");
+          showPaymentMessage("Preparando tu pago de prueba...");
 
           const response = await fetch("/api/paypal-create-order", {
             method: "POST",
@@ -216,14 +217,14 @@ footer{text-align:center;padding:30px;color:#999;border-top:1px solid #292938}
           const result = await response.json().catch(function () { return {}; });
 
           if (!response.ok || !result.id) {
-            throw new Error(result.error || "No se pudo crear la orden de PayPal.");
+            throw new Error(result.error || "No se pudo crear la orden de PayPal Sandbox.");
           }
 
           return result.id;
         },
 
         onApprove: async function (data) {
-          showPaymentMessage("PayPal aprobó el pago. Estamos confirmando la captura...");
+          showPaymentMessage("Pago de prueba aprobado. Estamos confirmando la captura...");
 
           const response = await fetch("/api/paypal-capture-order", {
             method: "POST",
@@ -234,19 +235,19 @@ footer{text-align:center;padding:30px;color:#999;border-top:1px solid #292938}
           const result = await response.json().catch(function () { return {}; });
 
           if (!response.ok || result.status !== "COMPLETED") {
-            throw new Error(result.error || "No se pudo confirmar el pago. Contacta a Arte Studio antes de volver a pagar.");
+            throw new Error(result.error || "No se pudo confirmar el pago de prueba.");
           }
 
-          showPaymentMessage("¡Pago completado correctamente! Gracias por elegir Arte Studio.");
+          showPaymentMessage("¡Pago de prueba completado correctamente! Gracias por elegir Arte Studio.");
         },
 
         onCancel: function () {
-          showPaymentMessage("El pago fue cancelado. No se realizó ningún cobro.");
+          showPaymentMessage("La prueba fue cancelada. No se realizó ningún cobro real.");
         },
 
         onError: function (error) {
-          console.error("PayPal error:", error);
-          showPaymentMessage("Ocurrió un problema con PayPal. Inténtalo nuevamente o contáctanos.");
+          console.error("PayPal Sandbox error:", error);
+          showPaymentMessage("Ocurrió un problema con PayPal Sandbox. Inténtalo nuevamente.");
         }
       }).render("#" + plan.container).catch(function (error) {
         console.error("PayPal button render error:", error);
