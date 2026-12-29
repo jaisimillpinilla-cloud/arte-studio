@@ -1,14 +1,20 @@
 
-const PAYPAL_API = "https://api-m.sandbox.paypal.com";
+const PAYPAL_API = "https://api-m.paypal.com";
 
-const ALLOWED_AMOUNTS = ["500.00", "1000.00", "2000.00", "3500.00", "5000.00"];
+const PLANS = {
+  inicial: { name: "Plan Inicial", price: "500.00" },
+  profesional: { name: "Plan Profesional", price: "1000.00" },
+  empresarial: { name: "Plan Empresarial", price: "2000.00" },
+  premium: { name: "Plan Premium", price: "3500.00" },
+  corporativo: { name: "Plan Corporativo", price: "5000.00" }
+};
 
 async function getAccessToken() {
-  const clientId = process.env.PAYPAL_CLIENT_ID_SANDBOX;
-  const secret = process.env.PAYPAL_CLIENT_SECRET_SANDBOX;
+  const clientId = process.env.PAYPAL_CLIENT_ID;
+  const secret = process.env.PAYPAL_CLIENT_SECRET;
 
   if (!clientId || !secret) {
-    throw new Error("Faltan las credenciales Sandbox de PayPal en Vercel.");
+    throw new Error("Faltan las credenciales Live de PayPal.");
   }
 
   const auth = Buffer.from(`${clientId}:${secret}`).toString("base64");
@@ -25,7 +31,7 @@ async function getAccessToken() {
   const data = await response.json();
 
   if (!response.ok) {
-    throw new Error(data.error_description || "No se pudo autenticar con PayPal.");
+    throw new Error(data.error_description || "Error de autenticación PayPal.");
   }
 
   return data.access_token;
@@ -45,11 +51,12 @@ export default async function handler(req, res) {
 
     const accessToken = await getAccessToken();
 
-    // Consultar la orden antes de capturarla.
     const orderResponse = await fetch(
       `${PAYPAL_API}/v2/checkout/orders/${encodeURIComponent(orderID)}`,
       {
-        headers: { Authorization: `Bearer ${accessToken}` }
+        headers: {
+          Authorization: `Bearer ${accessToken}`
+        }
       }
     );
 
@@ -61,21 +68,26 @@ export default async function handler(req, res) {
       });
     }
 
-    const purchaseUnits = order.purchase_units || [];
-    const amount = purchaseUnits[0]?.amount;
+    const units = order.purchase_units || [];
+    const unit = units[0];
+    const amount = unit?.amount;
+
+    const validPlan = Object.values(PLANS).some(plan =>
+      plan.name === unit?.description &&
+      plan.price === amount?.value
+    );
 
     if (
       order.status !== "APPROVED" ||
-      purchaseUnits.length !== 1 ||
+      units.length !== 1 ||
       amount?.currency_code !== "USD" ||
-      !ALLOWED_AMOUNTS.includes(amount?.value)
+      !validPlan
     ) {
       return res.status(400).json({
         error: "La orden no está aprobada o sus datos no son válidos."
       });
     }
 
-    // Capturar el pago de prueba.
     const captureResponse = await fetch(
       `${PAYPAL_API}/v2/checkout/orders/${encodeURIComponent(orderID)}/capture`,
       {
@@ -89,25 +101,35 @@ export default async function handler(req, res) {
 
     const capture = await captureResponse.json();
 
-    if (!captureResponse.ok) {
+    if (!captureResponse.ok || capture.status !== "COMPLETED") {
       return res.status(400).json({
-        error: capture.message || "No se pudo capturar el pago."
+        error: capture.message || "No se pudo confirmar el pago."
       });
     }
 
-    if (capture.status !== "COMPLETED") {
+    const captureDetails =
+      capture.purchase_units?.[0]?.payments?.captures?.[0];
+
+    if (
+      captureDetails?.status !== "COMPLETED" ||
+      captureDetails?.amount?.currency_code !== "USD" ||
+      captureDetails?.amount?.value !== amount.value
+    ) {
       return res.status(400).json({
-        error: "PayPal no confirmó el pago.",
-        status: capture.status
+        error: "No se pudo verificar la captura del pago."
       });
     }
 
     return res.status(200).json({
       status: "COMPLETED",
-      message: "Pago de prueba confirmado correctamente."
+      message: "Pago confirmado correctamente.",
+      captureID: captureDetails.id
     });
 
   } catch (error) {
-    return res.status(500).json({ error: error.message });
+    console.error("PayPal capture order:", error);
+    return res.status(500).json({
+      error: "No se pudo confirmar el pago."
+    });
   }
 }
